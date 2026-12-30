@@ -15,3 +15,5 @@ Priority was a complete vertical slice: a usable writing experience, working per
 Security boundary: mocked users demonstrate authorization logic, not identity verification. The demo contains no private documents or credentials. Production needs authenticated sessions, CSRF/session hardening, rate limiting, audit events, backups, and a migration strategy. Do not store sensitive information in the public demo.
 
 Validation: automated tests cover private access, grants, revocation, owner-only access management, formatting round trips, sanitization, unauthorized writes and optimistic conflicts. Browser review covers create, rename, save, reopen under a granted user, and owned/shared distinction. The production bundle is built successfully. SQLite currently emits Node's experimental-module warning.
+
+Markdown export is a client-only conversion from the editor’s current HTML using Turndown. It needs no backend route and includes unsaved draft content. The converter is tested against nested lists, ordered numbering, heading levels, inline formatting, code and literal Markdown punctuation. Underline remains inline HTML. No schema or access-model changes are required.

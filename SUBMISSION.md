@@ -24,7 +24,7 @@
 
 ## Working
 
-Document creation, rename, rich-text editing, save/reopen, SQLite persistence locally and D1 persistence on the hosted version, text/Markdown upload, owner/editor sharing, revocation, owned/shared distinction, search, plain-text export, validation, sanitization and stale-write rejection. Four automated tests cover multiple access, persistence and sanitization invariants across both backends. Production builds pass.
+Document creation, rename, rich-text editing, save/reopen, SQLite persistence locally and D1 persistence on the hosted version, text/Markdown upload, owner/editor sharing, revocation, owned/shared distinction, search, Markdown and plain-text export, validation, sanitization and stale-write rejection. Six automated tests cover multiple access, persistence and sanitization invariants across both backends. Production builds pass.
 
 ## Review accounts
 
@@ -37,3 +37,7 @@ Authentication is mocked; simultaneous editing uses conflict rejection, not real
 ## Next 2–4 hours
 
 Real sessions, explicit conflict recovery, more browser automation, and database backups.
+
+## Optional stretch completed
+
+Markdown export from the current editor draft, with a format picker and plain-text fallback. Includes converter tests in export.test.js and implementation in src/export.js. The walkthrough predates this addition; use the editor’s Export menu to review it.

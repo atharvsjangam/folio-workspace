@@ -25,7 +25,7 @@ Open http://localhost:3000. For development, run `npm start` in one terminal and
 3. Return to Workspace and reopen the document. Refresh to verify persistence.
 4. Click Share and grant Maya Chen access. Switch to Maya with the account selector at the bottom left. The document appears under Shared with me and can be edited.
 5. Switch back to the owner and revoke access. Maya can no longer reopen or save that document.
-6. Import a `.txt` or `.md` file, up to 500 KB, from the workspace. Markdown imports paragraphs and #/##/### headings; other Markdown syntax remains literal. Export downloads plain text and intentionally omits formatting.
+6. Import a `.txt` or `.md` file, up to 500 KB, from the workspace. Markdown imports paragraphs and #/##/### headings; other Markdown syntax remains literal. The editor’s Export menu downloads Markdown or plain text. Markdown preserves headings, bold/italic text, lists, quotes and code; underline uses inline HTML. Plain text intentionally omits formatting. Exports include the current unsaved draft. Markdown re-import still has the documented headings/paragraphs-only scope.
 
 Demo accounts: Atharv Jangam (`atharv@folio.demo`), Maya Chen (`maya@folio.demo`), Alex Morgan (`alex@folio.demo`). No passwords. This is explicitly mocked authentication, not a production identity system. API access checks enforce ownership and grants for the selected demo identity, but anyone can choose any seeded identity.
 
@@ -44,8 +44,12 @@ The live deployment uses Sites, a Cloudflare Worker and managed D1 storage. `npm
 
 ## Scope
 
-Works: create/rename/edit/reopen; rich text; debounced saves; text/Markdown import; owner-managed grants and revocation; owned/shared filters; search; plain-text export; SQLite persistence; validation and HTML sanitization; stale-write protection; responsive layout.
+Works: create/rename/edit/reopen; rich text; debounced saves; text/Markdown import; owner-managed grants and revocation; owned/shared filters; search; Markdown and plain-text export; SQLite persistence; validation and HTML sanitization; stale-write protection; responsive layout.
 
-Intentional cuts: real authentication, live coediting, DOCX parsing, comments, version history, and rich-text export. Simultaneous edits use optimistic version checking: a stale save is rejected rather than silently overwriting someone else's work. The draft remains visible and can be exported before reopening the current server version. This is not operational-transform or CRDT collaboration.
+Intentional cuts: real authentication, live coediting, DOCX parsing, comments, version history, and PDF export. Simultaneous edits use optimistic version checking: a stale save is rejected rather than silently overwriting someone else's work. The draft remains visible and can be exported before reopening the current server version. This is not operational-transform or CRDT collaboration.
 
 With another 2–4 hours: add authenticated sessions, an explicit conflict-resolution screen, more browser tests, and database backups. See ARCHITECTURE.md, AI_WORKFLOW.md and SUBMISSION.md. WALKTHROUGH.mp4 is a 3:49 overview using real app captures and synthetic narration; the candidate may replace it with personal narration before submitting.
+
+## Optional stretch: Markdown export
+
+Open a document and choose **Export → Export Markdown (.md)**. Formatting is converted with Turndown; nested lists, ordered-list starts, quotes and code are preserved. Underline is represented as inline HTML. Exports download locally without changing the server document. Tests cover conversion and safe filenames. The supplied walkthrough predates this enhancement.
