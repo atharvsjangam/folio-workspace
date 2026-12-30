@@ -1,3 +1,6 @@
-https://drive.google.com/file/d/1FgbqKP0Ho8rvD9H5h4QAHQbkAEPVtOD7/view?usp=drivesdk
+https://github.com/atharvsjangam/folio-workspace/releases/tag/technical-walkthrough-v2
 
-3 minute 49 second walkthrough using captured app screens and synthetic narration. This is an AI-assisted product walkthrough, not a recording of the candidate speaking. The candidate may replace it with a personal screen recording using WALKTHROUGH_SCRIPT.md.
+Direct MP4 download:
+https://github.com/atharvsjangam/folio-workspace/releases/download/technical-walkthrough-v2/WALKTHROUGH_TECHNICAL.mp4
+
+3:52 technical walkthrough. Actual app captures, annotated source excerpts, timed captions and synthetic narration. Covers interface, stack, save/sharing logic, import/export, tests, AI assistance, scope cuts and known limitations. This is not a continuous live browser recording. The earlier Drive-hosted clip has not been overwritten.

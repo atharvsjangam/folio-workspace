@@ -48,8 +48,8 @@ Works: create/rename/edit/reopen; rich text; debounced saves; text/Markdown impo
 
 Intentional cuts: real authentication, live coediting, DOCX parsing, comments, version history, and PDF export. Simultaneous edits use optimistic version checking: a stale save is rejected rather than silently overwriting someone else's work. The draft remains visible and can be exported before reopening the current server version. This is not operational-transform or CRDT collaboration.
 
-With another 2–4 hours: add authenticated sessions, an explicit conflict-resolution screen, more browser tests, and database backups. See ARCHITECTURE.md, AI_WORKFLOW.md and SUBMISSION.md. WALKTHROUGH.mp4 is a 3:49 overview using real app captures and synthetic narration; the candidate may replace it with personal narration before submitting.
+With another 2–4 hours: add authenticated sessions, an explicit conflict-resolution screen, more browser tests, and database backups. See ARCHITECTURE.md, AI_WORKFLOW.md and SUBMISSION.md. WALKTHROUGH.mp4 is the updated 3:52 technical overview with app captures, annotated code, captions and synthetic narration. Download it at https://github.com/atharvsjangam/folio-workspace/releases/tag/technical-walkthrough-v2. The candidate may replace it with a personal live screen recording before submitting. The earlier Drive clip has not been overwritten.
 
 ## Optional stretch: Markdown export
 
-Open a document and choose **Export → Export Markdown (.md)**. Formatting is converted with Turndown; nested lists, ordered-list starts, quotes and code are preserved. Underline is represented as inline HTML. Exports download locally without changing the server document. Tests cover conversion and safe filenames. The supplied walkthrough predates this enhancement.
+Open a document and choose **Export → Export Markdown (.md)**. Formatting is converted with Turndown; nested lists, ordered-list starts, quotes and code are preserved. Underline is represented as inline HTML. Exports download locally without changing the server document. Tests cover conversion and safe filenames. The updated technical walkthrough includes this enhancement.

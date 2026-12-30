@@ -14,7 +14,7 @@
 - Dockerfile, .dockerignore and render.yaml for deployment
 - Sample import: sample-import.md
 - Walkthrough outline: WALKTHROUGH_SCRIPT.md
-- 3:49 product walkthrough: WALKTHROUGH.mp4 and WALKTHROUGH_URL.txt (captured screens with synthetic narration)
+- 3:52 technical walkthrough: WALKTHROUGH.mp4 and WALKTHROUGH_URL.txt (app captures, annotated code, captions and synthetic narration)
 - Live product URL: LIVE_URL.txt
 - Cloudflare Worker hosting adapter: worker.js and build-worker.mjs
 - Hosted database migration: drizzle/0000_documents.sql
@@ -40,4 +40,6 @@ Real sessions, explicit conflict recovery, more browser automation, and database
 
 ## Optional stretch completed
 
-Markdown export from the current editor draft, with a format picker and plain-text fallback. Includes converter tests in export.test.js and implementation in src/export.js. The walkthrough predates this addition; use the editor’s Export menu to review it.
+Markdown export from the current editor draft, with a format picker and plain-text fallback. Includes converter tests in export.test.js and implementation in src/export.js. The updated technical walkthrough includes this addition.
+
+Latest video, script and subtitles: https://github.com/atharvsjangam/folio-workspace/releases/tag/technical-walkthrough-v2. The older Drive-hosted video remains available but has not been overwritten.

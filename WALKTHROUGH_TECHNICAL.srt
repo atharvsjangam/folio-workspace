@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:08,262
+Folio is a shared document workspace built with Codex assistance. This technical walkthrough uses actual interface captures and source excerpts
+
+2
+00:00:08,262 --> 00:00:16,524
+with synthetic narration. React and Vite power the frontend, Tiptap handles rich text, and custom CSS with Lucide icons provides
+
+3
+00:00:16,524 --> 00:00:20,655
+the interface. The goal was a complete, focused document workflow.
+
+4
+00:00:21,305 --> 00:00:29,839
+The workspace lists accessible documents. Created by me filters by owner; Shared with me shows documents granted by another user.
+
+5
+00:00:29,839 --> 00:00:38,372
+Search filters titles in React state. New document creates a server record. The bottom-left selector switches seeded accounts. This is
+
+6
+00:00:38,372 --> 00:00:41,786
+deliberately mocked identity, not a production login system.
+
+7
+00:00:42,436 --> 00:00:51,186
+The editor supports title changes, headings, bold, italic, underline, lists, and quotes. Tiptap emits update events. The highlighted function marks
+
+8
+00:00:51,186 --> 00:00:59,936
+the draft dirty and waits six hundred fifty milliseconds before saving. This debounce reduces requests while typing. Save feedback appears
+
+9
+00:00:59,936 --> 00:01:05,186
+below the title, with an explicit Save button and a word count.
+
+10
+00:01:05,836 --> 00:01:14,261
+Saving sends the title, HTML content, and expected version to the API. Locally, Express stores records in SQLite. The deployed
+
+11
+00:01:14,261 --> 00:01:22,686
+Cloudflare Worker uses managed D1. This SQL checks both the version and current access. A stale update returns a conflict
+
+12
+00:01:22,686 --> 00:01:27,741
+instead of silently overwriting newer work. Saved formatting is preserved on reopening.
+
+13
+00:01:28,391 --> 00:01:35,498
+The Share dialog identifies the owner and lets that owner grant or remove editing access. The backend checks document access
+
+14
+00:01:35,498 --> 00:01:42,604
+first and rejects sharing changes from nonowners. Grants live in a separate shares table. These checks apply to API requests,
+
+15
+00:01:42,604 --> 00:01:46,867
+so access does not depend only on hiding controls in the browser.
+
+16
+00:01:47,517 --> 00:01:55,572
+After sharing with Maya, switching accounts exposes the document in her shared view. The list query returns owned documents or
+
+17
+00:01:55,572 --> 00:02:03,628
+explicit grants. Maya can reopen and edit; the owner sees those saved changes. Revocation removes further read and write access.
+
+18
+00:02:03,628 --> 00:02:08,058
+This is shared editing with conflict detection, not simultaneous live coediting.
+
+19
+00:02:08,708 --> 00:02:17,623
+Import accepts text and Markdown files up to five hundred kilobytes. The client reads the file, escapes text, converts heading
+
+20
+00:02:17,623 --> 00:02:26,538
+markers and paragraphs, and creates a new editable document. Other Markdown syntax stays literal. Supported types are documented. The APIs
+
+21
+00:02:26,538 --> 00:02:32,333
+also sanitize stored HTML, preserving allowed formatting while removing unsupported tags and attributes.
+
+22
+00:02:32,983 --> 00:02:42,545
+Markdown export is the completed stretch feature. Turndown converts the current editor HTML into Markdown, including unsaved draft content. Headings,
+
+23
+00:02:42,545 --> 00:02:52,108
+emphasis, lists, quotes, and code are preserved; underline uses inline HTML. The browser downloads a Blob with a cleaned filename.
+
+24
+00:02:52,108 --> 00:02:55,933
+Plain-text export remains available as a second choice.
+
+25
+00:02:56,583 --> 00:03:06,979
+Six automated tests cover sharing, revocation, owner restrictions, sanitization, conflicts, and Markdown conversion. A clean installation and production build passed.
+
+26
+00:03:06,979 --> 00:03:17,374
+Sixteen deployed API checks also passed. Earlier browser checks exercised editing, import, account switching, and download. GitHub contains the source;
+
+27
+00:03:17,374 --> 00:03:22,572
+Drive contains setup instructions, architecture, AI notes, and submission materials.
+
+28
+00:03:23,222 --> 00:03:33,154
+Codex generated much of the scaffold, UI, APIs, tests, and documentation. Implementation revisions added sanitization, owner-only sharing, and stale-write checks.
+
+29
+00:03:33,154 --> 00:03:43,086
+Real login, DOCX, live coediting, comments, and history were deliberately omitted within the timebox. Known follow-ups are clearer conflict recovery,
+
+30
+00:03:43,086 --> 00:03:51,031
+protection during pending saves, and correcting owned-card wording. Candidate review and personal technical judgment remain essential.
