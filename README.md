@@ -2,6 +2,10 @@
 
 A small, thoughtful collaborative document workspace built for the Ajaia full stack assessment.
 
+Live app: https://folio-atharv-assessment.upperflounder65.chatgpt.site
+
+Submission folder: https://drive.google.com/drive/folders/1m4hqnTfWfc5LHG4u_NDpSKASCWTL6_sz
+
 ## Run locally
 
 Requires Node.js 24 (uses built-in SQLite) and npm. No database account or paid dependency is required for local review.
@@ -34,7 +38,9 @@ docker build -t folio .
 docker run -p 3000:3000 -v folio-data:/app/data folio
 ```
 
-`render.yaml` provides an optional Render deployment blueprint with a persistent disk. It uses a paid starter host; reviewers do not need to pay to access the app. Do not deploy SQLite to an ephemeral filesystem for a durable review. The temporary review tunnel, when listed in LIVE_URL.txt, depends on the author's computer and tunnel remaining online; it is not permanent hosting.
+The live deployment uses Sites, a Cloudflare Worker and managed D1 storage. `npm run build:site` creates the Worker artifact from the same React frontend and `worker.js`; schema migrations live in `drizzle/`. Hosted data and local SQLite data are separate. No reviewer subscription is required.
+
+`render.yaml` provides an alternative Render deployment blueprint with a persistent disk. It uses a paid starter host; reviewers do not need to pay to access the app. Do not deploy SQLite to an ephemeral filesystem for a durable review.
 
 ## Scope
 
@@ -42,4 +48,4 @@ Works: create/rename/edit/reopen; rich text; debounced saves; text/Markdown impo
 
 Intentional cuts: real authentication, live coediting, DOCX parsing, comments, version history, and rich-text export. Simultaneous edits use optimistic version checking: a stale save is rejected rather than silently overwriting someone else's work. The draft remains visible and can be exported before reopening the current server version. This is not operational-transform or CRDT collaboration.
 
-With another 2–4 hours: add authenticated sessions, an explicit conflict-resolution screen, more browser tests, and durable account-backed hosting. See ARCHITECTURE.md, AI_WORKFLOW.md and SUBMISSION.md.
+With another 2–4 hours: add authenticated sessions, an explicit conflict-resolution screen, more browser tests, and database backups. See ARCHITECTURE.md, AI_WORKFLOW.md and SUBMISSION.md. WALKTHROUGH.mp4 is a 3:49 overview using real app captures and synthetic narration; the candidate may replace it with personal narration before submitting.

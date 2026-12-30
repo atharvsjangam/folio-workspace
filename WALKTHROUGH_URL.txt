@@ -1,1 +1,3 @@
-Pending: record the 3–5 minute walkthrough using WALKTHROUGH_SCRIPT.md and replace this line with the actual video URL.
+https://drive.google.com/file/d/1FgbqKP0Ho8rvD9H5h4QAHQbkAEPVtOD7/view?usp=drivesdk
+
+3 minute 49 second walkthrough using captured app screens and synthetic narration. This is an AI-assisted product walkthrough, not a recording of the candidate speaking. The candidate may replace it with a personal screen recording using WALKTHROUGH_SCRIPT.md.

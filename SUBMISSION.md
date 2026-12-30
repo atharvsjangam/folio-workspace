@@ -14,12 +14,17 @@
 - Dockerfile, .dockerignore and render.yaml for deployment
 - Sample import: sample-import.md
 - Walkthrough outline: WALKTHROUGH_SCRIPT.md
-- Video URL placeholder: WALKTHROUGH_URL.txt (recording pending)
-- Review URL: LIVE_URL.txt (when tunnel creation succeeds)
+- 3:49 product walkthrough: WALKTHROUGH.mp4 and WALKTHROUGH_URL.txt (captured screens with synthetic narration)
+- Live product URL: LIVE_URL.txt
+- Cloudflare Worker hosting adapter: worker.js and build-worker.mjs
+- Hosted database migration: drizzle/0000_documents.sql
+- Hosted API tests: worker.test.js
+- Screenshots: screenshots/
+- Google Drive folder link: DRIVE_FOLDER.txt
 
 ## Working
 
-Document creation, rename, rich-text editing, save/reopen, SQLite persistence, text/Markdown upload, owner/editor sharing, revocation, owned/shared distinction, search, plain-text export, validation, sanitization and stale-write rejection. Two automated tests cover multiple access and persistence invariants. Production build passes.
+Document creation, rename, rich-text editing, save/reopen, SQLite persistence locally and D1 persistence on the hosted version, text/Markdown upload, owner/editor sharing, revocation, owned/shared distinction, search, plain-text export, validation, sanitization and stale-write rejection. Four automated tests cover multiple access, persistence and sanitization invariants across both backends. Production builds pass.
 
 ## Review accounts
 
@@ -27,8 +32,8 @@ Use the sidebar account selector. Atharv, Maya and Alex are seeded; no password 
 
 ## Incomplete
 
-Video recording and its actual public URL are pending. A Google Drive folder link must be added after upload. A temporary tunnel is only a live review preview; durable hosting requires deployment with the included persistent-volume configuration. Authentication is mocked; simultaneous editing uses conflict rejection, not real-time merging. Markdown import only interprets headings and paragraphs.
+Authentication is mocked; simultaneous editing uses conflict rejection, not real-time merging. Markdown import only interprets headings and paragraphs. The walkthrough uses captured working-app screens with clearly disclosed synthetic narration; it is not a continuous recording of the candidate operating the app. Personal narration is recommended before submission.
 
 ## Next 2–4 hours
 
-Real sessions, explicit conflict recovery, more browser automation, and stable account-backed hosting with backups.
+Real sessions, explicit conflict recovery, more browser automation, and database backups.
