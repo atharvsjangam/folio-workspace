@@ -1,0 +1,3 @@
+https://purchasing-experiences-ship-theoretical.trycloudflare.com
+
+Temporary review preview. Requires the local server, Cloudflare tunnel and author's computer to remain running. SQLite data persists locally. For durable hosting use the included Dockerfile and persistent disk configuration. Demo accounts require no password; switch accounts in the sidebar.

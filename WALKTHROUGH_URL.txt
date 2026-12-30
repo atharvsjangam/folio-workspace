@@ -1,0 +1,1 @@
+Pending: record the 3–5 minute walkthrough using WALKTHROUGH_SCRIPT.md and replace this line with the actual video URL.
